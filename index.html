@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Adaptive Athletes Survey · Cuestionario atletas Adaptive</title>
+<style>
+:root{--ink:#0f1b2d;--body:#3d4a5c;--mute:#6b7787;--line:#d5dbe3;--bg:#f4f6f9;--card:#fff;--accent:#e8490f;--accent-d:#b93a0b;--ok:#0f7a3d;--err:#b00020;--cat:#0f1b2d;--catbg:#eef1f6;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header.top{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px}
+header.top .brand{font-weight:800;letter-spacing:.04em;font-size:15px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{display:flex;gap:6px}
+.lang button{min-height:40px;min-width:56px;border:2px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;font:700 14px inherit;font-family:inherit;cursor:pointer;padding:0 12px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.progress{height:8px;background:#ffffff26;position:absolute;left:0;right:0;bottom:0}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+.card{background:var(--card);border-radius:var(--r);padding:22px 20px;box-shadow:0 1px 3px #0f1b2d1a;margin-bottom:18px;border-top:6px solid var(--cat)}
+h1{font-size:30px;line-height:1.15;color:var(--ink);margin:0 0 10px}
+h2{font-size:22px;color:var(--ink);margin:0 0 4px}
+.chip{display:inline-block;background:var(--catbg);color:var(--ink);border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px;margin-bottom:8px}
+.lead{color:var(--body);margin:0 0 14px}
+.step{font-size:14px;color:var(--mute);margin:0 0 10px}
+fieldset.q{border:0;padding:0;margin:0 0 26px;min-width:0}
+fieldset.q.sub{margin-left:14px;padding-left:14px;border-left:4px solid var(--catbg)}
+legend{font-weight:700;color:var(--ink);padding:0;margin-bottom:6px;font-size:18px}
+.help{font-size:14px;color:var(--mute);margin:0 0 8px}
+.multi-tag{display:inline-block;font-size:12px;font-weight:700;background:#fff2e8;color:var(--accent-d);border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;background:#fff;min-height:52px}
+.opt:hover{border-color:#9aa6b6}
+.opt input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.opt:has(input:checked){border-color:var(--accent);background:#fff7f2}
+.opt:focus-within{outline:3px solid #1a5fd0;outline-offset:2px}
+.yn{display:flex;gap:10px;flex-wrap:wrap}.yn .opt{flex:1;min-width:120px;margin:4px 0}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:3px solid #1a5fd0;outline-offset:1px;border-color:#1a5fd0}
+.otherbox{margin:0 0 10px 34px}
+.mtx{overflow-x:auto}
+table.m{border-collapse:collapse;width:100%;min-width:560px}
+.m th,.m td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center;font-size:14px;vertical-align:middle}
+.m th:first-child,.m td:first-child{text-align:left;font-weight:700;color:var(--ink);font-size:16px}
+.m input{width:24px;height:24px;accent-color:var(--accent)}
+.m label{display:block;padding:8px;cursor:pointer}
+.nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+.btn{min-height:52px;padding:0 26px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 17px inherit;font-family:inherit;cursor:pointer}
+.btn.p{background:var(--ink);color:#fff}
+.btn.a{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{filter:brightness(.93)}
+.btn:focus-visible{outline:3px solid #1a5fd0;outline-offset:2px}
+.btn[disabled]{opacity:.55;cursor:default}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.langs button{min-height:92px;font-size:20px;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:800;cursor:pointer;font-family:inherit}
+.langs button:hover{background:var(--ink);color:#fff}
+.langs span{display:block;font-size:34px;line-height:1}
+.msg{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.msg.ok{background:#e7f6ec;color:#0b5a2d}.msg.err{background:#fde8ec;color:#7a0016}.msg.info{background:#eef1f6;color:var(--ink)}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.adm td,.adm th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+@media (max-width:520px){h1{font-size:26px}.card{padding:18px 14px}.langs{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top" hidden>
+  <div class="brand" id="brand">ADAPTIVE ATHLETES · CrossFit &amp; HYROX</div>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"><i id="pfill"></i></div>
+</header>
+<main id="app" tabindex="-1"></main>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+/* ======================= CONFIG ======================= */
+/* La URL de conexión NO se escribe aquí: va en el archivo config.js (ver INSTRUCCIONES). Si config.js
+   no tiene una URL válida de Google Apps Script, el formulario solo guarda en el dispositivo del atleta. */
+const EXT = (typeof window!=="undefined" && window.APP_CONFIG) || {};
+const CONFIG = { ENDPOINT: (typeof EXT.ENDPOINT==="string" && /^https:\/\/script\.google(usercontent)?\.com\//.test(EXT.ENDPOINT.trim())) ? EXT.ENDPOINT.trim() : "", TIMEOUT_MS: 30000, STORAGE_KEY: "adaptive_survey_v1", SUBMISSIONS_KEY: "adaptive_survey_submissions_v1" };
+
+/* ======================= INTERFACE TEXTS ======================= */
+const UI = {
+  es: {
+    brand: "ATLETAS ADAPTIVE · CrossFit y HYROX",
+    welcomeTitle: "Cuestionario para atletas Adaptive",
+    welcomeLead: "Este cuestionario forma parte de un Trabajo de Fin de Grado de Diseño Industrial. Queremos conocer tu experiencia real entrenando y compitiendo en CrossFit y/o HYROX, para detectar dificultades y necesidades que puedan convertirse en productos que te ayuden.",
+    welcomeMeta: "Duración aproximada: 10-15 minutos · Todas las preguntas son opcionales · Puedes ir atrás y adelante sin perder tus respuestas · No pedimos tu diagnóstico médico ni datos de identificación.",
+    chooseLang: "Elige el idioma / Choose your language",
+    step: (i, n) => "Paso " + i + " de " + n,
+    next: "Siguiente", back: "Anterior", send: "Enviar cuestionario", start: "Empezar",
+    multi: "Puedes marcar varias", single: "Elige una opción", optional: "Opcional",
+    unansweredN: n => n === 0 ? "Has respondido todo en este apartado." : "Hay " + n + " pregunta(s) sin responder en este apartado. No pasa nada: puedes continuar.",
+    specific: "Apartado específico", general: "Bloque",
+    otherPh: "Especifica…", longPh: "Escribe aquí con tranquilidad…", shortPh: "Tu respuesta…",
+    thanksTitle: "¡Muchas gracias por participar!",
+    thanksBody: "Tus respuestas son de gran ayuda para comprender mejor las necesidades reales de los deportistas Adaptive y contribuir al desarrollo de soluciones y productos que faciliten el entrenamiento y la autonomía de los atletas.",
+    thanksBody2: "Gracias por compartir tu experiencia y ayudarnos a mejorar el deporte adaptado.",
+    sentOk: "✔ Tus respuestas se han enviado correctamente.",
+    sentLocal: "Tus respuestas se han guardado en este dispositivo. Este enlace no tiene un servidor de recogida configurado: descarga tu archivo y envíaselo a la persona que te ha pasado el cuestionario.",
+    sendErr: "No hemos podido enviar tus respuestas todavía. No las has perdido: siguen guardadas en tu dispositivo. Comprueba tu conexión a internet y pulsa «Reintentar el envío».",
+    fallback: "Si el problema continúa, puedes descargar tus respuestas y enviarlas a quien te pasó el cuestionario.", retry: "Reintentar el envío", dl: "Descargar mis respuestas (CSV)", dlJson: "Descargar (JSON)", again: "Rellenar de nuevo",
+    sending: "Enviando…", storageWarn: "Aviso: este navegador no permite guardar un borrador; no cierres la página hasta terminar.",
+    yes: "Sí", no: "No", unknown: "No lo sé",
+    admin: "Panel del investigador (solo este navegador)", adminN: n => n + " respuesta(s) guardadas en este navegador",
+    exportAll: "Exportar todas (CSV)", codebook: "Libro de códigos (CSV)", clearAll: "Borrar respuestas locales", back2: "Volver al cuestionario"
+  },
+  en: {
+    brand: "ADAPTIVE ATHLETES · CrossFit & HYROX",
+    welcomeTitle: "Adaptive athletes questionnaire",
+    welcomeLead: "This questionnaire is part of an Industrial Design Final Degree Project. We want to learn about your real experience training and competing in CrossFit and/or HYROX, in order to identify difficulties and needs that could become products that help you.",
+    welcomeMeta: "About 10-15 minutes · Every question is optional · You can go back and forth without losing your answers · We do not ask for your medical diagnosis or identifying data.",
+    chooseLang: "Elige el idioma / Choose your language",
+    step: (i, n) => "Step " + i + " of " + n,
+    next: "Next", back: "Back", send: "Submit questionnaire", start: "Start",
+    multi: "Select all that apply", single: "Choose one", optional: "Optional",
+    unansweredN: n => n === 0 ? "You have answered everything in this section." : n + " question(s) in this section are unanswered. That is fine: you can continue.",
+    specific: "Category-specific section", general: "Block",
+    otherPh: "Please specify…", longPh: "Write here, take your time…", shortPh: "Your answer…",
+    thanksTitle: "Thank you very much for taking part!",
+    thanksBody: "Your answers are a great help in understanding the real needs of Adaptive athletes and in developing solutions and products that make training easier and give athletes more independence.",
+    thanksBody2: "Thank you for sharing your experience and helping us improve adaptive sport.",
+    sentOk: "✔ Your answers have been submitted successfully.",
+    sentLocal: "Your answers have been saved on this device. This link has no collection server configured: please download your file and send it to the person who gave you the questionnaire.",
+    sendErr: "We could not send your answers yet. You have not lost them: they are still saved on your device. Please check your internet connection and press “Retry sending”.",
+    fallback: "If the problem continues, you can download your answers and send them to the person who gave you the questionnaire.", retry: "Retry sending", dl: "Download my answers (CSV)", dlJson: "Download (JSON)", again: "Fill in again",
+    sending: "Sending…", storageWarn: "Notice: this browser cannot save a draft; please do not close the page until you finish.",
+    yes: "Yes", no: "No", unknown: "I don't know",
+    admin: "Researcher panel (this browser only)", adminN: n => n + " response(s) stored in this browser",
+    exportAll: "Export all (CSV)", codebook: "Codebook (CSV)", clearAll: "Delete local responses", back2: "Back to the questionnaire"
+  }
+};
+
+/* ======================= QUESTIONNAIRE DEFINITION ======================= */
+/* Every question and option has a language-independent id; es/en are only labels. */
+const YN = [["yes","Sí","Yes"],["no","No","No"]];
+const YNU = [["yes","Sí","Yes"],["no","No","No"],["unknown","No lo sé","I don't know"]];
+const is  = (q,v) => a => a[q] === v;
+const isAny = (q,vs) => a => vs.includes(a[q]);
+const has = (q,v) => a => Array.isArray(a[q]) && a[q].includes(v);
+const hasAny = (q,vs) => a => Array.isArray(a[q]) && vs.some(v => a[q].includes(v));
+
+const SECTIONS = [
+  {id:"b1", kind:"block", n:1, es:"Perfil del deportista", en:"Athlete profile", color:"#0f1b2d", bg:"#e6ebf3", icon:"👤"},
+  {id:"b2", kind:"block", n:2, es:"Experiencia deportiva", en:"Sporting experience", color:"#0f1b2d", bg:"#e6ebf3", icon:"🏋️"},
+  {id:"b3", kind:"block", n:3, es:"Dificultades reales", en:"Real difficulties", color:"#0f1b2d", bg:"#e6ebf3", icon:"🔍",
+    ies:"Nos interesan situaciones concretas que te hayan pasado de verdad, no solo opiniones generales.", ien:"We are interested in specific situations that really happened to you, not just general opinions."},
+  {id:"b4", kind:"block", n:4, es:"Productos y adaptaciones", en:"Products and adaptations", color:"#0f1b2d", bg:"#e6ebf3", icon:"🧰"},
+  {id:"b5", kind:"block", n:5, es:"Oportunidades de mejora", en:"Opportunities for improvement", color:"#0f1b2d", bg:"#e6ebf3", icon:"💡"},
+  {id:"A", kind:"cat", cat:"upper",  es:"Extremidad superior", en:"Upper extremity", color:"#2f6fe0", bg:"#dce8fd", icon:"💪"},
+  {id:"B", kind:"cat", cat:"lower",  es:"Extremidad inferior", en:"Lower extremity", color:"#2f6fe0", bg:"#dce8fd", icon:"🦵"},
+  {id:"C", kind:"cat", cat:"neuro",  es:"Neuromuscular", en:"Neuromuscular", color:"#6a54d6", bg:"#e6e1fb", icon:"🧠"},
+  {id:"D", kind:"cat", cat:"visual", es:"Discapacidad visual", en:"Vision impairment", color:"#d9680f", bg:"#fde7d2", icon:"👁️"},
+  {id:"E", kind:"cat", cat:"short",  es:"Talla baja", en:"Short stature", color:"#a88400", bg:"#fff1b0", icon:"📏"},
+  {id:"F", kind:"cat", cat:"wheel",  es:"Silla de ruedas", en:"Wheelchair (Seated)", color:"#14883d", bg:"#d2f2de", icon:"♿"}
+];
+
+/* type: single | multi | yn | short | long | matrix ; sub:true = indented follow-up */
+const Q = [
+/* ---- BLOCK 1 ---- */
+{id:"q1",s:"b1",t:"single",es:"¿Qué disciplina practicas?",en:"Which discipline do you practise?",o:[["crossfit","CrossFit","CrossFit"],["hyrox","HYROX","HYROX"],["both","Ambas","Both"]]},
+{id:"q2",s:"b1",t:"multi",es:"¿A qué categoría adaptada perteneces?",en:"Which adaptive category do you belong to?",
+  hes:"Marca más de una si corresponde. Al final verás un apartado específico por cada categoría elegida.",hen:"Select more than one if applicable. At the end you will see one specific section for each category you choose.",
+  o:[["upper","Extremidad superior","Upper extremity (arm)"],["lower","Extremidad inferior","Lower extremity (leg)"],["neuro","Neuromuscular","Neuromuscular"],["visual","Discapacidad visual","Vision impairment"],["short","Talla baja","Short stature"],["wheel","Silla de ruedas","Wheelchair (Seated)"],["other","Otra","Other",{text:1}]]},
+{id:"q3",s:"b1",t:"long",es:"Describe brevemente tu limitación funcional y cómo afecta a tu entrenamiento.",en:"Briefly describe your functional limitation and how it affects your training.",
+  hes:"No hace falta indicar el diagnóstico médico: nos interesa cómo te afecta al entrenar.",hen:"You do not need to give a medical diagnosis: we are interested in how it affects your training."},
+{id:"q4",s:"b1",t:"single",es:"¿Cuánto tiempo llevas practicando CrossFit o HYROX?",en:"How long have you been doing CrossFit or HYROX?",o:[["lt1","Menos de 1 año","Less than 1 year"],["1_3","1-3 años","1-3 years"],["3_5","3-5 años","3-5 years"],["gt5","Más de 5 años","More than 5 years"]]},
+{id:"q5",s:"b1",t:"single",es:"¿Cuántos días entrenas normalmente por semana?",en:"How many days a week do you usually train?",o:[["d1_2","1-2 días","1-2 days"],["d3_4","3-4 días","3-4 days"],["d5_6","5-6 días","5-6 days"],["d7","7 o más días","7 or more days"]]},
+{id:"q6",s:"b1",t:"yn",es:"¿Te gustaría entrenar más de lo que entrenas actualmente?",en:"Would you like to train more than you currently do?"},
+{id:"q6a",s:"b1",t:"short",sub:1,show:is("q6","yes"),es:"¿Qué te lo impide actualmente?",en:"What is currently stopping you?"},
+/* ---- BLOCK 2 ---- */
+{id:"q7",s:"b2",t:"yn",es:"¿Has competido en CrossFit o HYROX?",en:"Have you competed in CrossFit or HYROX?"},
+{id:"q7_1",s:"b2",t:"short",sub:1,show:is("q7","yes"),es:"¿En qué categoría o división compites?",en:"Which category or division do you compete in?"},
+{id:"q7_2",s:"b2",t:"long",sub:1,show:is("q7","yes"),es:"¿Qué diferencias encuentras entre entrenar y competir?",en:"What differences do you find between training and competing?"},
+{id:"q8",s:"b2",t:"long",es:"Cuando empezaste a practicar este deporte, ¿qué fue lo más difícil de adaptar a tus necesidades?",en:"When you started this sport, what was the hardest thing to adapt to your needs?"},
+{id:"q9",s:"b2",t:"yn",es:"¿Hubo algún ejercicio que inicialmente pensaste que no podrías realizar?",en:"Was there any exercise you initially thought you would not be able to do?"},
+{id:"q9a",s:"b2",t:"long",sub:1,show:is("q9","yes"),es:"¿Qué ejercicio era y cómo conseguiste adaptarlo para poder realizarlo?",en:"Which exercise was it, and how did you manage to adapt it so you could do it?"},
+/* ---- BLOCK 3 ---- */
+{id:"q10",s:"b3",t:"yn",es:"Piensa en tu último entrenamiento. ¿Tuviste alguna dificultad relacionada con el material, el espacio o algún ejercicio?",en:"Think about your last training session. Did you have any difficulty related to the equipment, the space or an exercise?"},
+{id:"q10a",s:"b3",t:"long",sub:1,show:is("q10","yes"),es:"¿Qué ejercicio estabas realizando?",en:"What exercise were you doing?"},
+{id:"q10b",s:"b3",t:"long",sub:1,show:is("q10","yes"),es:"¿Qué problema apareció exactamente?",en:"What exactly was the problem?"},
+{id:"q10c",s:"b3",t:"long",sub:1,show:is("q10","yes"),es:"¿Cómo lo resolviste?",en:"How did you solve it?"},
+{id:"q11",s:"b3",t:"multi",es:"¿En qué momentos necesitas ayuda de otra persona durante tus entrenamientos?",en:"When do you need help from another person during your training?",
+  o:[["prep","Para preparar el material","To set up the equipment"],["fit","Para colocar adaptaciones, prótesis o accesorios","To put on adaptations, prostheses or accessories"],["move","Para desplazarme entre estaciones","To move between stations"],["exec","Para ejecutar ejercicios concretos","To perform specific exercises"],["safety","Para controlar mi seguridad","To keep me safe"],["none","No necesito ayuda habitualmente","I don't usually need help",{excl:1}],["other","Otro","Other",{text:1}]]},
+{id:"q12",s:"b3",t:"long",es:"¿Qué actividad o tarea relacionada con el entrenamiento te gustaría poder realizar de manera más autónoma, sin depender de otra persona?",en:"Which training-related activity or task would you like to be able to do more independently, without relying on another person?"},
+/* ---- BLOCK 4 ---- */
+{id:"q13",s:"b4",t:"yn",es:"¿Utilizas algún accesorio, adaptación o producto específico para entrenar?",en:"Do you use any specific accessory, adaptation or product to train?"},
+{id:"q13_1",s:"b4",t:"short",sub:1,show:is("q13","yes"),es:"¿Qué producto, accesorio o adaptación utilizas?",en:"Which product, accessory or adaptation do you use?"},
+{id:"q13_2",s:"b4",t:"short",sub:1,show:is("q13","yes"),es:"¿Cómo lo encontraste o quién te lo recomendó?",en:"How did you find it, or who recommended it to you?"},
+{id:"q13_3",s:"b4",t:"long",sub:1,show:is("q13","yes"),es:"¿Qué es lo que mejor funciona de ese producto?",en:"What works best about that product?"},
+{id:"q13_4",s:"b4",t:"long",sub:1,show:is("q13","yes"),es:"¿Qué es lo que peor funciona o qué mejorarías?",en:"What works worst, or what would you improve?"},
+{id:"q14",s:"b4",t:"single",sub:1,show:is("q13","yes"),es:"Aproximadamente, ¿cuánto cuesta ese producto o adaptación?",en:"Approximately, how much does that product or adaptation cost?",
+  o:[["lt50","Menos de 50 €","Less than €50"],["50_200","Entre 50 € y 200 €","Between €50 and €200"],["200_1000","Entre 200 € y 1.000 €","Between €200 and €1,000"],["gt1000","Más de 1.000 €","More than €1,000"],["dk","No lo sé","I don't know"]]},
+{id:"q15",s:"b4",t:"single",sub:1,show:is("q13","yes"),es:"¿Cuánto tiempo necesitas para colocarlo o prepararlo antes de entrenar?",en:"How long do you need to put it on or prepare it before training?",
+  o:[["lt1","Menos de 1 minuto","Less than 1 minute"],["1_5","Entre 1 y 5 minutos","Between 1 and 5 minutes"],["5_10","Entre 5 y 10 minutos","Between 5 and 10 minutes"],["gt10","Más de 10 minutos","More than 10 minutes"]]},
+{id:"q16",s:"b4",t:"yn",sub:1,show:is("q13","yes"),es:"¿Has probado otras alternativas para solucionar el mismo problema?",en:"Have you tried other alternatives to solve the same problem?"},
+{id:"q16a",s:"b4",t:"short",sub:1,show:a=>a.q13==="yes"&&a.q16==="yes",es:"¿Cuáles has probado?",en:"Which ones have you tried?"},
+/* ---- BLOCK 5 ---- */
+{id:"q17",s:"b5",t:"yn",es:"¿Hay algún ejercicio que evites realizar habitualmente por las dificultades que te supone?",en:"Is there any exercise you usually avoid because of the difficulties it causes you?"},
+{id:"q17a",s:"b5",t:"long",sub:1,show:is("q17","yes"),es:"¿Qué ejercicio evitas y cuál es el motivo principal?",en:"Which exercise do you avoid, and what is the main reason?"},
+{id:"q18",s:"b5",t:"long",es:"Cuando estás cansado durante un entrenamiento o una competición, ¿qué dificultades aparecen o empeoran?",en:"When you are tired during a training session or a competition, which difficulties appear or get worse?"},
+{id:"q19",s:"b5",t:"long",es:"Si pudieras cambiar una sola cosa relacionada con el material, el equipamiento o la preparación de los entrenamientos, ¿qué cambiarías?",en:"If you could change just one thing related to the equipment, the gear or the preparation of your training, what would it be?"},
+{id:"q20",s:"b5",t:"long",es:"Imagina que un diseñador pudiera crear cualquier producto para ayudarte a entrenar mejor. ¿Qué te gustaría que hiciera ese producto o qué problema debería resolver?",en:"Imagine a designer could create any product to help you train better. What would you like that product to do, or what problem should it solve?"},
+/* ---- A. UPPER ---- */
+{id:"A1",s:"A",t:"single",es:"¿Podrías realizar un Clean & Jerk?",en:"Could you perform a Clean & Jerk?",o:[["yes","Sí, sin adaptaciones","Yes, without adaptations"],["yes_ad","Sí, con adaptaciones","Yes, with adaptations"],["no","No","No"],["untried","No lo he probado","I haven't tried it"]]},
+{id:"A1a",s:"A",t:"long",sub:1,show:isAny("A1",["yes_ad","no"]),es:"¿Qué adaptación utilizas o qué dificultad te impide realizarlo?",en:"Which adaptation do you use, or what difficulty prevents you from doing it?"},
+{id:"A2",s:"A",t:"single",es:"¿Cómo realizas la colocación y retirada de tu prótesis o accesorio deportivo?",en:"How do you put on and take off your prosthesis or sports accessory?",
+  o:[["alone","Puedo hacerlo de manera autónoma","I can do it independently"],["occ","Necesito ayuda ocasional","I need occasional help"],["usually","Necesito ayuda habitualmente","I usually need help"],["na","No utilizo prótesis ni accesorios de este tipo","I don't use prostheses or accessories of this kind"],["other","Otra situación","Other situation",{text:1}]]},
+{id:"A2b",s:"A",t:"yn3",es:"¿Existe algún límite de carga, fuerza o movimiento que debas respetar al utilizar tu prótesis o accesorio?",en:"Is there any load, force or movement limit you must respect when using your prosthesis or accessory?"},
+{id:"A2c",s:"A",t:"long",sub:1,show:is("A2b","yes"),es:"Descríbelo",en:"Please describe it"},
+/* ---- B. LOWER ---- */
+{id:"B1",s:"B",t:"multi",es:"¿En qué superficies o situaciones notas mayores dificultades de apoyo o equilibrio?",en:"On which surfaces or in which situations do you notice the greatest difficulties with support or balance?",
+  o:[["smooth","Suelos lisos","Smooth floors"],["uneven","Suelos irregulares","Uneven floors"],["soft","Superficies blandas o inestables","Soft or unstable surfaces"],["jump","Saltos y aterrizajes","Jumps and landings"],["cod","Cambios rápidos de dirección","Quick changes of direction"],["run","Carrera","Running"],["steps","Subir o bajar escalones o plataformas","Going up or down steps or platforms"],["none","No tengo dificultades relevantes en estas situaciones","I have no relevant difficulties in these situations",{excl:1}],["other","Otra","Other",{text:1}]]},
+{id:"B2",s:"B",t:"matrix",es:"¿Cómo influye tu prótesis, calzado o sistema de apoyo en los siguientes movimientos?",en:"How do your prosthesis, footwear or support system affect the following movements?",
+  rows:[["jump","Saltos","Jumps"],["run","Carrera","Running"],["cod","Cambios de dirección","Changes of direction"]],
+  o:[["none","No supone dificultades","No difficulties"],["minor","Supone pequeñas dificultades","Minor difficulties"],["major","Supone dificultades importantes","Major difficulties"],["cannot","No puedo realizarlo","I cannot do it"],["na","No lo practico","I don't do it"]]},
+{id:"B3",s:"B",t:"single",es:"¿Necesitas reajustar tu prótesis, calzado o sistema de apoyo durante el entrenamiento?",en:"Do you need to readjust your prosthesis, footwear or support system during training?",
+  o:[["never","Nunca","Never"],["occ","Ocasionalmente","Occasionally"],["often","Con frecuencia","Often"],["always","En casi todos los entrenamientos","In almost every session"],["na","No utilizo prótesis ni apoyos de este tipo","I don't use prostheses or supports of this kind"]]},
+/* ---- C. NEURO ---- */
+{id:"C1",s:"C",t:"single",es:"¿Cómo cambia tu control del movimiento a medida que avanza el entrenamiento y aparece la fatiga?",en:"How does your movement control change as training goes on and fatigue sets in?",
+  o:[["same","Se mantiene prácticamente igual","It stays practically the same"],["some","Pierdo algo de precisión o coordinación","I lose some precision or coordination"],["lot","Pierdo bastante precisión o coordinación","I lose a lot of precision or coordination"],["limits","La fatiga limita considerablemente los movimientos","Fatigue considerably limits my movements"],["varies","Depende mucho del ejercicio o del día","It depends a lot on the exercise or the day"]]},
+{id:"C1b",s:"C",t:"long",sub:1,es:"Si quieres, describe qué movimientos o situaciones se ven más afectados.",en:"If you wish, describe which movements or situations are most affected."},
+{id:"C2",s:"C",t:"single",es:"¿Puedes saltar a la comba?",en:"Can you jump rope?",o:[["yes","Sí, sin adaptaciones","Yes, without adaptations"],["yes_ad","Sí, con adaptaciones","Yes, with adaptations"],["no","No","No"],["untried","No lo he probado","I haven't tried it"]]},
+{id:"C2a",s:"C",t:"short",sub:1,show:is("C2","yes_ad"),es:"¿Qué adaptación utilizas?",en:"Which adaptation do you use?"},
+{id:"C2b",s:"C",t:"long",sub:1,show:isAny("C2",["no","untried"]),es:"¿Cuál es la principal dificultad para realizar este ejercicio?",en:"What is the main difficulty in performing this exercise?"},
+/* ---- D. VISUAL ---- */
+{id:"D1",s:"D",t:"multi",es:"¿Qué recursos utilizas para localizar el material y orientarte entre las estaciones del box?",en:"Which resources do you use to find the equipment and find your way between stations in the box (gym)?",
+  o:[["memo","Memorizo la distribución del espacio","I memorise the layout of the space"],["tactile","Utilizo referencias táctiles","I use tactile references"],["sound","Utilizo referencias sonoras","I use sound references"],["contrast","Utilizo referencias visuales de alto contraste","I use high-contrast visual references"],["verbal","Recibo indicaciones verbales de otra persona","I receive verbal directions from another person"],["escort","Necesito acompañamiento físico","I need physical accompaniment"],["other","Otro","Other",{text:1}]]},
+{id:"D2",s:"D",t:"multi",es:"¿Cómo consultas los datos del remo o del SkiErg durante el entrenamiento?",en:"How do you check the data from the rower or the SkiErg during training?",
+  o:[["screen","Pantalla convencional","Standard screen"],["reader","Aplicaciones con lector de pantalla o voz","Apps with a screen reader or voice output"],["verbal","Indicaciones verbales de otra persona","Verbal cues from another person"],["audio","Señales sonoras","Audio signals"],["cannot","No puedo consultar los datos de forma autónoma","I cannot check the data independently"],["nouse","No suelo utilizar estas máquinas","I don't usually use these machines",{excl:1}],["other","Otro","Other",{text:1}]]},
+{id:"D3",s:"D",t:"single",es:"¿Qué ocurre cuando cambia la distribución del material o de las estaciones?",en:"What happens when the layout of the equipment or the stations changes?",
+  o:[["alone","Puedo adaptarme sin ayuda","I can adapt without help"],["time","Necesito tiempo para memorizar la nueva distribución","I need time to memorise the new layout"],["verbal","Necesito indicaciones verbales","I need verbal directions"],["escort","Necesito que alguien me acompañe","I need someone to accompany me"],["major","Me genera dificultades importantes","It causes me major difficulties"]]},
+/* ---- E. SHORT ---- */
+{id:"E1",s:"E",t:"multi",es:"¿Qué elementos del equipamiento no se ajustan bien a tus dimensiones corporales?",en:"Which pieces of equipment do not fit your body dimensions well?",
+  o:[["bars","Barras y soportes","Barbells and supports"],["rings","Anillas","Rings"],["racks","Racks","Racks"],["rower","Máquinas de remo o SkiErg","Rowers or SkiErg machines"],["bikes","Bicicletas y pedales","Bikes and pedals"],["boxes","Cajones y plataformas","Boxes and platforms"],["wallball","Objetivos de wall balls","Wall ball targets"],["loads","Kettlebells, balones o sacos","Kettlebells, balls or sandbags"],["none","No tengo dificultades con el equipamiento","I have no difficulties with the equipment",{excl:1}],["other","Otro","Other",{text:1}]]},
+{id:"E2",s:"E",t:"single",es:"Cuando un agarre, objetivo o soporte queda fuera de tu alcance, ¿cómo solucionas la situación?",en:"When a grip, target or support is out of your reach, how do you deal with it?",
+  o:[["reach","Puedo alcanzarlo sin ayuda","I can reach it without help"],["posture","Cambio mi posición corporal","I change my body position"],["accessory","Utilizo un accesorio o adaptación","I use an accessory or adaptation"],["person","Necesito que otra persona lo coloque a mi alcance","I need another person to place it within my reach"],["avoid","Evito realizar ese ejercicio","I avoid doing that exercise"],["other","Otra solución","Other solution",{text:1}]]},
+{id:"E2b",s:"E",t:"long",sub:1,es:"¿Hay algún equipo o ejercicio concreto que te resulte especialmente difícil por sus dimensiones?",en:"Is there any specific piece of equipment or exercise that is especially difficult for you because of its dimensions?"},
+/* ---- F. WHEELCHAIR ---- */
+{id:"F1",s:"F",t:"multi",es:"¿En qué situaciones notas que tu silla se desplaza, se mueve o pierdes estabilidad durante el entrenamiento?",en:"In which situations do you notice your chair shifting or moving, or you losing stability during training?",
+  o:[["push","Durante empujes","During pushing movements"],["pull","Durante tracciones","During pulling movements"],["lift","Al levantar pesos","When lifting weights"],["overhead","Al realizar movimientos por encima de la cabeza","During overhead movements"],["fwd","Al inclinar el tronco hacia delante","When leaning the trunk forward"],["side","Al inclinar el tronco hacia los lados","When leaning the trunk sideways"],["propel","Durante la propulsión","During propulsion"],["none","No tengo problemas de estabilidad","I have no stability problems",{excl:1}],["other","Otra","Other",{text:1}]]},
+{id:"F1b",s:"F",t:"multi",sub:1,es:"¿Qué utilizas para evitar esos desplazamientos o recuperar la estabilidad?",en:"What do you use to prevent these movements or to regain stability?",
+  o:[["straps","Correas o sistemas de sujeción","Straps or restraint systems"],["stabilisers","Apoyos o estabilizadores","Supports or stabilisers"],["backrest","Respaldo o soportes de la silla","Chair backrest or supports"],["posture","Modifico mi postura","I change my posture"],["help","Recibo ayuda de otra persona","I get help from another person"],["none","No utilizo ninguna adaptación","I don't use any adaptation",{excl:1}],["other","Otra","Other",{text:1}]]},
+{id:"F2",s:"F",t:"single",es:"¿Cómo realizas normalmente la recogida, el transporte y la colocación de cargas durante el entrenamiento?",en:"How do you normally pick up, carry and position loads during training?",
+  o:[["alone","Puedo hacerlo de forma autónoma","I can do it independently"],["adapt","Utilizo una adaptación o accesorio","I use an adaptation or accessory"],["some","Necesito ayuda en algunas fases","I need help in some phases"],["all","Necesito ayuda durante todo el proceso","I need help throughout the whole process"],["depends","Depende del peso o del tipo de material","It depends on the weight or type of equipment"]]},
+{id:"F2b",s:"F",t:"multi",sub:1,es:"¿Qué parte del proceso te resulta más difícil?",en:"Which part of the process is hardest for you?",
+  o:[["floor","Recoger la carga del suelo","Picking the load up from the floor"],["lap","Levantarla hasta el regazo","Lifting it to my lap"],["stable","Mantenerla estable","Keeping it stable"],["carry","Transportarla","Carrying it"],["deposit","Volver a depositarla","Putting it back down"],["other","Otra","Other",{text:1}]]},
+{id:"F3",s:"F",t:"multi",es:"¿Has realizado las estaciones de Sled Push y Sled Pull de HYROX Adaptive?",en:"Have you done the Sled Push and Sled Pull stations of HYROX Adaptive?",
+  o:[["both","He realizado ambas","I have done both",{excl:1}],["push","Solo Sled Push","Sled Push only"],["pull","Solo Sled Pull","Sled Pull only"],["none","No he realizado ninguna","I have done neither",{excl:1}]]},
+{id:"F3a",s:"F",t:"single",sub:1,show:hasAny("F3",["both","push"]),es:"¿Cómo conectas o colocas la correa que une tu silla con el trineo durante el Sled Push?",en:"How do you connect or position the strap that links your chair to the sled during the Sled Push?",
+  o:[["system","Utilizo un sistema específico de sujeción","I use a specific attachment system"],["conv","Utilizo una correa convencional","I use a conventional strap"],["homemade","Utilizo una adaptación fabricada por mí o por otra persona","I use an adaptation made by me or by someone else"],["person","Me ayuda otra persona a colocarla","Another person helps me put it on"],["other","Otra","Other",{text:1}]]},
+{id:"F3b",s:"F",t:"long",sub:1,show:hasAny("F3",["both","push"]),es:"¿Qué dificultades encuentras al colocar, ajustar o utilizar esa correa?",en:"What difficulties do you find when positioning, adjusting or using that strap?"},
+{id:"F3c",s:"F",t:"single",sub:1,show:hasAny("F3",["both","pull"]),es:"¿Cómo estabilizas o fijas tu silla durante el Sled Pull?",en:"How do you stabilise or secure your chair during the Sled Pull?",
+  o:[["nofix","No necesito fijarla","I don't need to secure it"],["system","Utilizo un sistema de estabilización","I use a stabilisation system"],["improv","Utilizo una adaptación improvisada","I use an improvised adaptation"],["person","Necesito ayuda de otra persona","I need help from another person"],["other","Otra","Other",{text:1}]]},
+{id:"F3d",s:"F",t:"long",sub:1,show:hasAny("F3",["both","pull"]),es:"¿Qué dificultades encuentras al estabilizar la silla o realizar la tracción?",en:"What difficulties do you find when stabilising the chair or performing the pull?"}
+];
+const QBY = Object.fromEntries(Q.map(q => [q.id, q]));
+
+/* ======================= STATE / PURE LOGIC ======================= */
+const state = { lang:null, a:{}, step:0, rid:null, view:"welcome", submitted:false, sent:false, sendStatus:null, pending:null };
+
+function uuid(){ try{ return crypto.randomUUID(); }catch(e){ return "r"+Date.now().toString(36)+Math.random().toString(36).slice(2,10); } }
+function activeSections(a){
+  const cats = Array.isArray(a.q2) ? a.q2 : [];
+  return SECTIONS.filter(s => s.kind==="block" || cats.includes(s.cat));
+}
+function qVisible(q,a){ return !q.show || !!q.show(a); }
+function visibleQs(secId,a){ return Q.filter(q => q.s===secId && qVisible(q,a)); }
+function isEmpty(v){
+  if(v==null) return true;
+  if(typeof v==="string") return v.trim()==="";
+  if(Array.isArray(v)) return v.length===0;
+  if(typeof v==="object") return Object.values(v).every(isEmpty);
+  return false;
+}
+/* Remove answers of hidden questions / hidden "other" boxes / sections not selected. Idempotent. */
+function purge(a){
+  const secs = new Set(activeSections(a).map(s=>s.id));
+  for(const q of Q){
+    const vis = secs.has(q.s) && qVisible(q,a);
+    if(!vis){ delete a[q.id]; delete a[q.id+"__other"]; continue; }
+    if(q.o){
+      const sel = a[q.id];
+      const chosen = Array.isArray(sel) ? sel : (typeof sel==="string" ? [sel] : []);
+      for(const o of q.o){ if(o[3] && o[3].text && !chosen.includes(o[0])) delete a[q.id+"__other"]; }
+      if(Array.isArray(sel)){ const ok=q.o.map(o=>o[0]); a[q.id]=sel.filter(v=>ok.includes(v)); if(!a[q.id].length) delete a[q.id]; }
+    }
+  }
+  // chain: a purge can hide further questions
+  return a;
+}
+function purgeAll(a){ let prev; do{ prev=JSON.stringify(a); purge(a);}while(prev!==JSON.stringify(a)); return a; }
+function unanswered(secId,a){ return visibleQs(secId,a).filter(q => isEmpty(a[q.id])).map(q=>q.id); }
+
+/* ======================= STORAGE ======================= */
+let storageOK = true;
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ storageOK=false; return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ storageOK=false; return false; } }
+function saveDraft(){ lsSet(CONFIG.STORAGE_KEY, JSON.stringify({lang:state.lang,a:state.a,step:state.step,rid:state.rid,view:state.view,submitted:state.submitted,sent:state.sent,pending:state.pending})); }
+function loadDraft(){
+  const raw = lsGet(CONFIG.STORAGE_KEY); if(!raw) return;
+  try{ const d=JSON.parse(raw); if(d && d.a){ state.lang=d.lang||null; state.a=purgeAll(d.a); state.step=d.step||0; state.rid=d.rid||null; state.view=d.view||"welcome"; state.submitted=!!d.submitted; state.sent=!!d.sent; state.pending=d.pending||null; } }catch(e){}
+}
+
+/* ======================= EXPORT ======================= */
+function columns(){
+  const cols=[];
+  for(const q of Q){
+    if(q.t==="matrix") q.rows.forEach(r=>cols.push(q.id+"_"+r[0]));
+    else cols.push(q.id);
+    if(q.o && q.o.some(o=>o[3]&&o[3].text)) cols.push(q.id+"__other");
+  }
+  return cols;
+}
+function record(a,lang,rid){
+  const clean = purgeAll(JSON.parse(JSON.stringify(a)));
+  const secs = activeSections(clean);
+  const un = []; secs.forEach(s=>un.push(...unanswered(s.id,clean)));
+  const rec = {response_id:rid, submitted_at:new Date().toISOString(), form_version:"1.0", language:lang, categories:(clean.q2||[]).join(";"), unanswered_visible:un.join(";")};
+  for(const q of Q){
+    const v = clean[q.id];
+    if(q.t==="matrix"){ q.rows.forEach(r=>rec[q.id+"_"+r[0]] = (v&&v[r[0]])||""); }
+    else rec[q.id] = Array.isArray(v) ? v.join(";") : (v==null?"":v);
+    if(q.o && q.o.some(o=>o[3]&&o[3].text)) rec[q.id+"__other"] = clean[q.id+"__other"]||"";
+  }
+  return rec;
+}
+const META = ["response_id","submitted_at","form_version","language","categories","unanswered_visible"];
+function csvCell(v){ v=String(v==null?"":v); return /[",\n\r;]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+function toCSV(recs){
+  const cols = META.concat(columns());
+  const lines=[cols.join(",")];
+  recs.forEach(r=>lines.push(cols.map(c=>csvCell(r[c])).join(",")));
+  return "﻿"+lines.join("\r\n");
+}
+function codebookCSV(){
+  const lines=["question_id,section,type,option_id,label_es,label_en"];
+  const sec = id => (SECTIONS.find(s=>s.id===id)||{}).es;
+  for(const q of Q){
+    lines.push([q.id,sec(q.s),q.t,"",q.es,q.en].map(csvCell).join(","));
+    (q.o||[]).forEach(o=>lines.push([q.id,sec(q.s),q.t,o[0],o[1],o[2]].map(csvCell).join(",")));
+    (q.rows||[]).forEach(r=>lines.push([q.id+"_"+r[0],sec(q.s),"matrix_row","",r[1],r[2]].map(csvCell).join(",")));
+    if(q.t==="yn"||q.t==="yn3") lines.push([q.id,sec(q.s),q.t,"yes / no"+(q.t==="yn3"?" / unknown":""),"Sí / No"+(q.t==="yn3"?" / No lo sé":""),"Yes / No"+(q.t==="yn3"?" / I don't know":"")].map(csvCell).join(","));
+  }
+  return "﻿"+lines.join("\r\n");
+}
+function subs(){ try{ return JSON.parse(lsGet(CONFIG.SUBMISSIONS_KEY)||"[]"); }catch(e){ return []; } }
+async function download(filename,text,mime){
+  try{
+    const d = await (window.claude && window.claude.use ? window.claude.use("downloads") : null);
+    if(d){ await d.save({filename:filename,data:new Blob([text],{type:mime})}); return; }
+  }catch(e){}
+  const url=URL.createObjectURL(new Blob([text],{type:mime}));
+  const el=document.createElement("a"); el.href=url; el.download=filename; document.body.appendChild(el); el.click(); el.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+/* ======================= RENDER ======================= */
+const $app = document.getElementById("app");
+const $top = document.getElementById("top");
+const t = () => UI[state.lang||"es"];
+const L = (o,k) => o[k+ (state.lang==="en"?"_en":"_es")];
+function lab(x){ return state.lang==="en" ? x.en : x.es; }
+function optLabel(o){ return state.lang==="en" ? o[2] : o[1]; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function renderQ(q){
+  const a = state.a, id=q.id, v=a[id];
+  const sec = SECTIONS.find(s=>s.id===q.s);
+  let h = '<fieldset class="q'+(q.sub?" sub":"")+'" data-fq="'+id+'"><legend id="l_'+id+'">'+esc(lab(q));
+  if(q.t==="multi") h+='<span class="multi-tag">'+esc(t().multi)+'</span>';
+  h+='</legend>';
+  const help = state.lang==="en" ? q.hen : q.hes;
+  if(help) h+='<p class="help">'+esc(help)+'</p>';
+  if(q.t==="yn"||q.t==="yn3"){
+    const opts = q.t==="yn" ? YN : YNU;
+    h+='<div class="yn" role="radiogroup" aria-labelledby="l_'+id+'">'+opts.map(o=>'<label class="opt"><input type="radio" name="'+id+'" value="'+o[0]+'" data-q="'+id+'"'+(v===o[0]?" checked":"")+'><span>'+esc(optLabel(o))+'</span></label>').join("")+'</div>';
+  } else if(q.t==="single"){
+    h+='<div role="radiogroup" aria-labelledby="l_'+id+'">'+q.o.map(o=>optHTML(q,o,"radio",v===o[0])).join("")+'</div>';
+  } else if(q.t==="multi"){
+    h+='<div role="group" aria-labelledby="l_'+id+'">'+q.o.map(o=>optHTML(q,o,"checkbox",Array.isArray(v)&&v.includes(o[0]))).join("")+'</div>';
+  } else if(q.t==="short"){
+    h+='<input type="text" data-q="'+id+'" aria-labelledby="l_'+id+'" placeholder="'+esc(t().shortPh)+'" value="'+esc(v||"")+'" autocomplete="off">';
+  } else if(q.t==="long"){
+    h+='<textarea data-q="'+id+'" aria-labelledby="l_'+id+'" placeholder="'+esc(t().longPh)+'">'+esc(v||"")+'</textarea>';
+  } else if(q.t==="matrix"){
+    h+='<div class="mtx"><table class="m"><thead><tr><th></th>'+q.o.map(o=>'<th scope="col">'+esc(optLabel(o))+'</th>').join("")+'</tr></thead><tbody>'+
+      q.rows.map(r=>'<tr><th scope="row">'+esc(optLabel(r))+'</th>'+q.o.map(o=>'<td><label><input type="radio" name="'+id+'_'+r[0]+'" value="'+o[0]+'" data-mx="'+id+'|'+r[0]+'"'+((v&&v[r[0]]===o[0])?" checked":"")+' aria-label="'+esc(optLabel(r)+": "+optLabel(o))+'"></label></td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+  }
+  return h+'</fieldset>';
+}
+function optHTML(q,o,type,checked){
+  const id=q.id, name = type==="radio"?id:id+"_"+o[0];
+  let h='<label class="opt"><input type="'+type+'" name="'+name+'" value="'+o[0]+'" data-q="'+id+'" data-multi="'+(type==="checkbox"?1:0)+'"'+(checked?" checked":"")+'><span>'+esc(optLabel(o))+'</span></label>';
+  if(o[3]&&o[3].text&&checked) h+='<div class="otherbox"><input type="text" data-other="'+id+'" placeholder="'+esc(t().otherPh)+'" aria-label="'+esc(optLabel(o))+'" value="'+esc(state.a[id+"__other"]||"")+'"></div>';
+  return h;
+}
+function sig(){ // signature of what is visible, to know when to re-render
+  const sec = currentSection(); if(!sec) return "";
+  return visibleQs(sec.id,state.a).map(q=>{ const v=state.a[q.id]; let s=q.id; if(q.o&&q.o.some(o=>o[3]&&o[3].text)){ const ch=Array.isArray(v)?v:[v]; s+=":"+q.o.filter(o=>o[3]&&o[3].text&&ch.includes(o[0])).map(o=>o[0]).join(","); } return s; }).join("|");
+}
+function currentSection(){ const s=activeSections(state.a); return s[Math.min(state.step,s.length-1)]; }
+
+function setProgress(pct){ const b=document.getElementById("pbar"); document.getElementById("pfill").style.width=pct+"%"; b.setAttribute("aria-valuenow",Math.round(pct)); }
+
+function render(focusKey){
+  document.documentElement.lang = state.lang||"es";
+  $top.hidden = state.view==="welcome" && !state.lang;
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===state.lang)));
+  document.getElementById("brand").textContent = t().brand;
+  if(location.hash==="#admin") return renderAdmin();
+  if(state.view==="welcome") return renderWelcome();
+  if(state.view==="done") return renderDone();
+  const secs=activeSections(state.a); if(state.step>=secs.length) state.step=secs.length-1;
+  const sec=secs[state.step], qs=visibleQs(sec.id,state.a), last=state.step===secs.length-1;
+  setProgress(((state.step)/secs.length)*100);
+  const root = document.documentElement.style; root.setProperty("--cat",sec.color); root.setProperty("--catbg",sec.bg);
+  const un = unanswered(sec.id,state.a).length;
+  const kind = sec.kind==="block" ? t().general+" "+sec.n+" · "+lab(sec) : t().specific+" · "+lab(sec);
+  let h='<section class="card" aria-labelledby="sec_h"><div class="chip">'+sec.icon+" "+esc(t().step(state.step+1,secs.length))+'</div><h2 id="sec_h">'+esc(kind)+'</h2>';
+  const intro = state.lang==="en" ? sec.ien : sec.ies; if(intro) h+='<p class="lead">'+esc(intro)+'</p>';
+  h+='<div style="height:14px"></div>'+qs.map(renderQ).join("");
+  h+='<p class="note" id="unans" aria-live="polite">'+esc(t().unansweredN(un))+'</p>';
+  h+='<div class="nav"><button type="button" class="btn" id="bBack"'+(state.step===0?' style="visibility:hidden"':"")+'>← '+esc(t().back)+'</button>'+
+     '<button type="button" class="btn '+(last?"a":"p")+'" id="bNext">'+esc(last?t().send:t().next)+(last?"":" →")+'</button></div></section>';
+  $app.innerHTML=h;
+  if(focusKey){ const el=$app.querySelector('[data-q="'+focusKey+'"]:checked,[data-q="'+focusKey+'"],[data-other="'+focusKey+'"]'); if(el&&el.focus) el.focus({preventScroll:true}); }
+}
+function renderWelcome(){
+  $top.hidden=true;
+  const root=document.documentElement.style; root.setProperty("--cat","#e8490f");
+  const hasDraft = Object.keys(state.a).length>0;
+  const T = state.lang?t():UI.es;
+  $app.innerHTML='<section class="card"><h1>'+esc(UI.es.welcomeTitle)+'<br><span style="font-weight:600;font-size:.7em;color:var(--mute)">'+esc(UI.en.welcomeTitle)+'</span></h1>'+
+    '<p class="lead">'+esc(UI.es.welcomeLead)+'</p><p class="lead">'+esc(UI.en.welcomeLead)+'</p>'+
+    '<h2>'+esc(UI.es.chooseLang)+'</h2><div class="langs"><button type="button" data-pick="es"><span aria-hidden="true">🇪🇸</span>Español</button><button type="button" data-pick="en"><span aria-hidden="true">🇬🇧</span>English</button></div>'+
+    '<p class="note">'+esc(UI.es.welcomeMeta)+'</p><p class="note">'+esc(UI.en.welcomeMeta)+'</p>'+
+    (hasDraft&&!state.submitted?'<div class="msg info">'+esc(UI.es.sendErr&&"")+'↺ Hay un borrador guardado en este dispositivo: al elegir idioma continuarás donde lo dejaste. / A saved draft was found on this device: choose a language to continue where you left off.</div>':"")+
+    '</section>';
+  setProgress(0);
+}
+function renderDone(){
+  $top.hidden=false; setProgress(100);
+  const T=t(), ss=state.sendStatus;
+  let h='<section class="card"><div class="tick" aria-hidden="true">✓</div><h1>'+esc(T.thanksTitle)+'</h1><p class="lead">'+esc(T.thanksBody)+'</p><p class="lead"><strong>'+esc(T.thanksBody2)+'</strong></p>';
+  if(ss==="sending") h+='<div class="msg info" role="status">'+esc(T.sending)+'</div>';
+  else if(ss==="ok") h+='<div class="msg ok" role="status">'+esc(T.sentOk)+'</div>';
+  else if(ss==="error") h+='<div class="msg err" role="alert">'+esc(T.sendErr)+'</div><p><button type="button" class="btn a" id="bRetry">'+esc(T.retry)+'</button></p><p class="note">'+esc(T.fallback)+'</p><p><button type="button" class="btn" id="bDl">'+esc(T.dl)+'</button></p>';
+  else h+='<div class="msg info" role="status">'+esc(T.sentLocal)+'</div><p><button type="button" class="btn" id="bDl">'+esc(T.dl)+'</button></p>';
+  if(ss==="ok"||!CONFIG.ENDPOINT) h+='<p style="margin-top:18px"><button type="button" class="btn" id="bAgain">'+esc(T.again)+'</button></p>';
+  if(!storageOK) h+='<p class="note">'+esc(T.storageWarn)+'</p>';
+  $app.innerHTML=h+'</section>';
+}
+function renderAdmin(){
+  $top.hidden=false; const T=t(), s=subs();
+  $app.innerHTML='<section class="card"><h2>'+esc(T.admin)+'</h2><p class="lead">'+esc(T.adminN(s.length))+'</p><p>'+
+   '<button class="btn p" id="aExp">'+esc(T.exportAll)+'</button> <button class="btn" id="aCode">'+esc(T.codebook)+'</button> <button class="btn" id="aClr">'+esc(T.clearAll)+'</button> <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#" id="aBack">'+esc(T.back2)+'</a></p>'+
+   '<table class="adm"><thead><tr><th>response_id</th><th>submitted_at</th><th>language</th><th>categories</th></tr></thead><tbody>'+s.map(r=>'<tr><td>'+esc(r.response_id.slice(0,8))+'</td><td>'+esc(r.submitted_at)+'</td><td>'+esc(r.language)+'</td><td>'+esc(r.categories)+'</td></tr>').join("")+'</tbody></table></section>';
+}
+
+/* ======================= ACTIONS ======================= */
+function setLang(l,keepScroll){ state.lang=l; if(state.view==="welcome"){ state.view="form"; if(!state.rid) state.rid=uuid(); } saveDraft(); render(); if(!keepScroll) window.scrollTo(0,0); }
+function go(delta){ state.step=Math.max(0,state.step+delta); saveDraft(); render(); window.scrollTo(0,0); $app.focus({preventScroll:true}); }
+function onAnswer(el){
+  const id=el.dataset.q, q=QBY[id], a=state.a, before=sig();
+  if(el.dataset.mx){ const [qid,row]=el.dataset.mx.split("|"); a[qid]=a[qid]||{}; a[qid][row]=el.value; }
+  else if(el.dataset.other){ a[el.dataset.other+"__other"]=el.value; }
+  else if(q.t==="multi"){
+    let cur=Array.isArray(a[id])?a[id].slice():[]; const opt=q.o.find(o=>o[0]===el.value), excl=opt[3]&&opt[3].excl;
+    if(el.checked){ if(excl) cur=[el.value]; else { cur=cur.filter(v=>!(q.o.find(o=>o[0]===v)[3]||{}).excl); cur.push(el.value);} }
+    else cur=cur.filter(v=>v!==el.value);
+    if(cur.length) a[id]=cur; else delete a[id];
+  } else if(q.t==="single"||q.t==="yn"||q.t==="yn3"){ a[id]=el.value; }
+  else { if(el.value.trim()) a[id]=el.value; else delete a[id]; }
+  purgeAll(a);
+  saveDraft();
+  const needs = sig()!==before || el.dataset.multi==="1" || (q&&q.t==="single"&&q.o&&q.o.some(o=>o[3]&&o[3].text));
+  if(needs) render(el.dataset.other?null:(el.dataset.q||null));
+  else { const sec=currentSection(); const u=document.getElementById("unans"); if(u) u.textContent=t().unansweredN(unanswered(sec.id,a).length); }
+}
+async function submit(){
+  if(state.view==="done"||state.sendStatus==="sending") return;
+  const rec=record(state.a,state.lang,state.rid); state.pending=rec; state.submitted=true; state.sent=false; state.view="done";
+  const list=subs().filter(r=>r.response_id!==rec.response_id); list.push(rec); lsSet(CONFIG.SUBMISSIONS_KEY,JSON.stringify(list));
+  state.sendStatus = CONFIG.ENDPOINT ? "sending" : null; saveDraft(); render(); window.scrollTo(0,0);
+  if(CONFIG.ENDPOINT) await send();
+}
+/* Envío real: solo se muestra "enviado" si el servidor responde {"ok":true}. Reintento seguro: el mismo
+   response_id nunca crea filas duplicadas (el script lo detecta). */
+async function send(){
+  if(state.sendStatus==="sending" && state.inflight) return;
+  state.inflight=true; state.sendStatus="sending"; render();
+  const rec=state.pending||myRec(); state.pending=rec;
+  const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),CONFIG.TIMEOUT_MS);
+  try{
+    const res=await fetch(CONFIG.ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec),signal:ctl.signal,redirect:"follow"});
+    if(!res.ok) throw new Error("http "+res.status);
+    const j=await res.json();
+    if(!j||j.ok!==true) throw new Error("server "+(j&&j.error));
+    state.sent=true; state.sendStatus="ok";
+  }catch(e){ state.sent=false; state.sendStatus="error"; state.lastError=String(e&&e.message||e); }
+  finally{ clearTimeout(to); state.inflight=false; }
+  saveDraft(); render();
+}
+function myRec(){ return record(state.a,state.lang,state.rid); }
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,a"); if(!b) return;
+  if(b.dataset.lang){ setLang(b.dataset.lang,true); return; }
+  if(b.dataset.pick){ setLang(b.dataset.pick); return; }
+  switch(b.id){
+    case "bNext": { const secs=activeSections(state.a); if(state.step>=secs.length-1) submit(); else go(1); break; }
+    case "bBack": go(-1); break;
+    case "bRetry": send(); break;
+    case "bDl": download("adaptive_survey_"+state.rid.slice(0,8)+".csv",toCSV([myRec()]),"text/csv;charset=utf-8"); break;
+    case "bDlJ": download("adaptive_survey_"+state.rid.slice(0,8)+".json",JSON.stringify(myRec(),null,2),"application/json"); break;
+    case "bAgain": state.a={};state.step=0;state.rid=uuid();state.submitted=false;state.sent=false;state.pending=null;state.sendStatus=null;state.view="form";saveDraft();render();window.scrollTo(0,0);break;
+    case "aExp": download("adaptive_survey_all.csv",toCSV(subs()),"text/csv;charset=utf-8"); break;
+    case "aCode": download("adaptive_survey_codebook.csv",codebookCSV(),"text/csv;charset=utf-8"); break;
+    case "aClr": try{localStorage.removeItem(CONFIG.SUBMISSIONS_KEY);}catch(_){} renderAdmin(); break;
+    case "aBack": location.hash=""; render(); break;
+  }
+});
+document.addEventListener("input",e=>{ const el=e.target; if(el.dataset&&(el.dataset.q||el.dataset.other||el.dataset.mx) && (el.type==="text"||el.tagName==="TEXTAREA")) onAnswer(el); });
+document.addEventListener("change",e=>{ const el=e.target; if(el.dataset&&(el.dataset.q||el.dataset.mx)&&(el.type==="radio"||el.type==="checkbox")) onAnswer(el); });
+window.addEventListener("hashchange",()=>render());
+
+/* test hook (no effect for users) */
+window.__survey = {Q,SECTIONS,state,purgeAll,activeSections,visibleQs,record,toCSV,columns,codebookCSV,UI};
+
+loadDraft();
+if(state.view==="form"||state.view==="done"){ if(!state.lang) state.view="welcome"; }
+if(state.view==="done" && CONFIG.ENDPOINT){ state.sendStatus = state.sent ? "ok" : "error"; }
+render();
+</script>
+</body>
+</html>
